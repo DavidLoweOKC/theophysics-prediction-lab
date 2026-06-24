@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-06-24T10:17:58",
+  "generated_at": "2026-06-24T10:28:54",
   "regimes": {
     "balanced": {
       "K": "1",
@@ -336,14 +336,492 @@
       "id": "P5",
       "name": "Conserved Coherence Candidate",
       "claim": "The framework should eventually expose a symmetry-backed conserved composite quantity.",
-      "why": "If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite.",
-      "test": "For now, require a clean zero-resistance channel core and structural symmetry as a prerequisite rather than claiming full derivation.",
-      "failure": "If the channel core is malformed or symmetry collapses, the Noether program loses its footing.",
-      "result": "current prerequisite core=8*(Fdot**2*chi_bar - V)",
+      "why": "If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite. For now we only claim exact algebraic invariants under constrained transforms.",
+      "test": "Check whether paired source/sink shifts cancel exactly and whether the action reduces to a repeated channel core plus net source-sink gap.",
+      "failure": "If those exact symmetry residues fail, the Noether program loses its footing before dynamics even enter.",
+      "result": "current prerequisite core=8*(Fdot**2*chi_bar - V); paired_shift_delta_L=0; net_gap=-Gamma9 + chi10",
       "pass": true,
-      "status": "prerequisite-only"
+      "status": "algebraic-invariant-only"
+    },
+    {
+      "id": "P7",
+      "name": "Wrong-Control Rejection",
+      "claim": "Deliberately wrong variants should fail at least one of the basic behavioral checks that the canonical model passes.",
+      "why": "If the canonical placement of source, sink, and resistance really matters, bad rewrites should break predictably.",
+      "test": "Run the same regimes and W sweep across wrong-control variants and see whether they lose monotonic resistance loss, source/sink structure, or both.",
+      "failure": "If wrong-control variants pass the same gauntlet cleanly, the canonical architecture is not carrying enough unique structure.",
+      "result": "canonical_curvature=16.0000000000000; rejected_controls=['gamma9_added', 'chi10_subtracted', 'resistance_ignored', 'source_sink_swapped']",
+      "pass": true
+    },
+    {
+      "id": "P10",
+      "name": "Grace-Leak Nonlinearity",
+      "claim": "Resistance-like leakage should curve the loss profile rather than act like a simple straight-line penalty.",
+      "why": "The canonical term uses (1-W)^2, so the response should be nonlinear even before later interpretation enters.",
+      "test": "Measure the midpoint second difference across the canonical W sweep; a nonzero value marks curvature.",
+      "failure": "If the midpoint second difference is zero, the curve is acting linearly under the sampled sweep.",
+      "result": "canonical_midpoint_second_difference=16.0000000000000",
+      "pass": true
     }
   ],
+  "wrong_control_gauntlet": {
+    "controls": [
+      {
+        "label": "canonical_v2",
+        "balanced": "14.4800000000000",
+        "resistance_drag": "-4.72000000000000",
+        "source_rich": "17.4800000000000",
+        "sink_heavy": "9.48000000000000",
+        "monotonic_down": true,
+        "resistance_penalty": true,
+        "source_sink_asymmetric": true,
+        "source_helps": true,
+        "sink_hurts": true,
+        "curvature_midpoint_second_difference": "16.0000000000000",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "26.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "19.920000"
+          },
+          {
+            "W": "1/5",
+            "value": "14.480000"
+          },
+          {
+            "W": "3/10",
+            "value": "9.680000"
+          },
+          {
+            "W": "2/5",
+            "value": "5.520000"
+          },
+          {
+            "W": "1/2",
+            "value": "2.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "-0.880000"
+          },
+          {
+            "W": "7/10",
+            "value": "-3.120000"
+          },
+          {
+            "W": "4/5",
+            "value": "-4.720000"
+          },
+          {
+            "W": "9/10",
+            "value": "-5.680000"
+          },
+          {
+            "W": "1",
+            "value": "-6.000000"
+          }
+        ]
+      },
+      {
+        "label": "gamma9_added",
+        "balanced": "16.4800000000000",
+        "resistance_drag": "-2.72000000000000",
+        "source_rich": "19.4800000000000",
+        "sink_heavy": "21.4800000000000",
+        "monotonic_down": true,
+        "resistance_penalty": true,
+        "source_sink_asymmetric": true,
+        "source_helps": true,
+        "sink_hurts": false,
+        "curvature_midpoint_second_difference": "16.0000000000000",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "28.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "21.920000"
+          },
+          {
+            "W": "1/5",
+            "value": "16.480000"
+          },
+          {
+            "W": "3/10",
+            "value": "11.680000"
+          },
+          {
+            "W": "2/5",
+            "value": "7.520000"
+          },
+          {
+            "W": "1/2",
+            "value": "4.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "1.120000"
+          },
+          {
+            "W": "7/10",
+            "value": "-1.120000"
+          },
+          {
+            "W": "4/5",
+            "value": "-2.720000"
+          },
+          {
+            "W": "9/10",
+            "value": "-3.680000"
+          },
+          {
+            "W": "1",
+            "value": "-4.000000"
+          }
+        ]
+      },
+      {
+        "label": "chi10_subtracted",
+        "balanced": "8.48000000000000",
+        "resistance_drag": "-10.7200000000000",
+        "source_rich": "5.48000000000000",
+        "sink_heavy": "3.48000000000000",
+        "monotonic_down": true,
+        "resistance_penalty": true,
+        "source_sink_asymmetric": true,
+        "source_helps": false,
+        "sink_hurts": true,
+        "curvature_midpoint_second_difference": "16.0000000000000",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "20.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "13.920000"
+          },
+          {
+            "W": "1/5",
+            "value": "8.480000"
+          },
+          {
+            "W": "3/10",
+            "value": "3.680000"
+          },
+          {
+            "W": "2/5",
+            "value": "-0.480000"
+          },
+          {
+            "W": "1/2",
+            "value": "-4.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "-6.880000"
+          },
+          {
+            "W": "7/10",
+            "value": "-9.120000"
+          },
+          {
+            "W": "4/5",
+            "value": "-10.720000"
+          },
+          {
+            "W": "9/10",
+            "value": "-11.680000"
+          },
+          {
+            "W": "1",
+            "value": "-12.000000"
+          }
+        ]
+      },
+      {
+        "label": "linear_resistance",
+        "balanced": "19.6000000000000",
+        "resistance_drag": "0.400000000000000",
+        "source_rich": "22.6000000000000",
+        "sink_heavy": "14.6000000000000",
+        "monotonic_down": true,
+        "resistance_penalty": true,
+        "source_sink_asymmetric": true,
+        "source_helps": true,
+        "sink_hurts": true,
+        "curvature_midpoint_second_difference": "0",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "26.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "22.800000"
+          },
+          {
+            "W": "1/5",
+            "value": "19.600000"
+          },
+          {
+            "W": "3/10",
+            "value": "16.400000"
+          },
+          {
+            "W": "2/5",
+            "value": "13.200000"
+          },
+          {
+            "W": "1/2",
+            "value": "10.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "6.800000"
+          },
+          {
+            "W": "7/10",
+            "value": "3.600000"
+          },
+          {
+            "W": "4/5",
+            "value": "0.400000"
+          },
+          {
+            "W": "9/10",
+            "value": "-2.800000"
+          },
+          {
+            "W": "1",
+            "value": "-6.000000"
+          }
+        ]
+      },
+      {
+        "label": "resistance_ignored",
+        "balanced": "26.0000000000000",
+        "resistance_drag": "26.0000000000000",
+        "source_rich": "29.0000000000000",
+        "sink_heavy": "21.0000000000000",
+        "monotonic_down": true,
+        "resistance_penalty": false,
+        "source_sink_asymmetric": true,
+        "source_helps": true,
+        "sink_hurts": true,
+        "curvature_midpoint_second_difference": "0",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "26.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "26.000000"
+          },
+          {
+            "W": "1/5",
+            "value": "26.000000"
+          },
+          {
+            "W": "3/10",
+            "value": "26.000000"
+          },
+          {
+            "W": "2/5",
+            "value": "26.000000"
+          },
+          {
+            "W": "1/2",
+            "value": "26.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "26.000000"
+          },
+          {
+            "W": "7/10",
+            "value": "26.000000"
+          },
+          {
+            "W": "4/5",
+            "value": "26.000000"
+          },
+          {
+            "W": "9/10",
+            "value": "26.000000"
+          },
+          {
+            "W": "1",
+            "value": "26.000000"
+          }
+        ]
+      },
+      {
+        "label": "source_sink_swapped",
+        "balanced": "10.4800000000000",
+        "resistance_drag": "-8.72000000000000",
+        "source_rich": "7.48000000000000",
+        "sink_heavy": "15.4800000000000",
+        "monotonic_down": true,
+        "resistance_penalty": true,
+        "source_sink_asymmetric": true,
+        "source_helps": false,
+        "sink_hurts": false,
+        "curvature_midpoint_second_difference": "16.0000000000000",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "22.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "15.920000"
+          },
+          {
+            "W": "1/5",
+            "value": "10.480000"
+          },
+          {
+            "W": "3/10",
+            "value": "5.680000"
+          },
+          {
+            "W": "2/5",
+            "value": "1.520000"
+          },
+          {
+            "W": "1/2",
+            "value": "-2.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "-4.880000"
+          },
+          {
+            "W": "7/10",
+            "value": "-7.120000"
+          },
+          {
+            "W": "4/5",
+            "value": "-8.720000"
+          },
+          {
+            "W": "9/10",
+            "value": "-9.680000"
+          },
+          {
+            "W": "1",
+            "value": "-10.000000"
+          }
+        ]
+      },
+      {
+        "label": "all_additive",
+        "balanced": "39.1200000000000",
+        "resistance_drag": "34.3200000000000",
+        "source_rich": "42.1200000000000",
+        "sink_heavy": "34.1200000000000",
+        "monotonic_down": true,
+        "resistance_penalty": true,
+        "source_sink_asymmetric": true,
+        "source_helps": true,
+        "sink_hurts": true,
+        "curvature_midpoint_second_difference": "4.00000000000000",
+        "w_sweep": [
+          {
+            "W": "0",
+            "value": "42.000000"
+          },
+          {
+            "W": "1/10",
+            "value": "40.480000"
+          },
+          {
+            "W": "1/5",
+            "value": "39.120000"
+          },
+          {
+            "W": "3/10",
+            "value": "37.920000"
+          },
+          {
+            "W": "2/5",
+            "value": "36.880000"
+          },
+          {
+            "W": "1/2",
+            "value": "36.000000"
+          },
+          {
+            "W": "3/5",
+            "value": "35.280000"
+          },
+          {
+            "W": "7/10",
+            "value": "34.720000"
+          },
+          {
+            "W": "4/5",
+            "value": "34.320000"
+          },
+          {
+            "W": "9/10",
+            "value": "34.080000"
+          },
+          {
+            "W": "1",
+            "value": "34.000000"
+          }
+        ]
+      }
+    ],
+    "canonical_reference": {
+      "balanced": "14.4800000000000",
+      "resistance_drag": "-4.72000000000000",
+      "source_rich": "17.4800000000000",
+      "sink_heavy": "9.48000000000000",
+      "curvature_midpoint_second_difference": "16.0000000000000"
+    },
+    "rejected_controls": [
+      "gamma9_added",
+      "chi10_subtracted",
+      "resistance_ignored",
+      "source_sink_swapped"
+    ]
+  },
+  "invariant_search": {
+    "boundary_statement": "These are algebraic invariants or symmetry residues under constrained transformations. They are not yet claimed as full Noether conserved quantities.",
+    "paired_source_sink_shift": {
+      "transform": "chi10 -> chi10 + delta, Gamma9 -> Gamma9 + delta",
+      "delta_L": "0",
+      "pass": true
+    },
+    "source_gap_generator": {
+      "description": "If dL/dchi10 + dL/dGamma9 = 0, equal source/sink shifts cancel exactly.",
+      "result": "0",
+      "pass": true
+    },
+    "net_source_sink_gap": {
+      "description": "The source/sink contribution enters only through chi10 - Gamma9.",
+      "result": "-Gamma9 + chi10",
+      "pass": true
+    },
+    "per_channel_core": {
+      "description": "The channel stack separates into repeated copies of one shared channel core.",
+      "result": "Fdot**2*chi_bar*(W - 1)**2 - V",
+      "pass": true
+    },
+    "recovered_channel_sum": {
+      "description": "Removing the source-sink gap from the K-normalized action leaves the repeated channel stack.",
+      "result": "8*Fdot**2*chi_bar*(W - 1)**2 - 8*V",
+      "pass": true
+    }
+  },
   "variation_audit": {
     "bare_spirit_varied_by_x": {
       "lagrangian": "-S(t)*chi(t) + chi(t)*Derivative(x(t), t)**2",

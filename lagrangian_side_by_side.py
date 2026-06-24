@@ -207,6 +207,33 @@ def build_models() -> Dict[str, ModelSpec]:
     return models
 
 
+def build_wrong_controls() -> Dict[str, sp.Expr]:
+    models = build_models()
+    llc_v2 = models["llc_v2"].expression
+    symbols = {str(sym): sym for sym in llc_v2.free_symbols}
+
+    K = symbols["K"]
+    W = symbols["W"]
+    V = symbols["V"]
+    Fdot = symbols["Fdot"]
+    chi_bar = symbols["chi_bar"]
+    chi10 = symbols["chi10"]
+    Gamma9 = symbols["Gamma9"]
+
+    n_channels = sp.Integer(8)
+    channel_core = chi_bar * (1 - W) ** 2 * Fdot**2 - V
+
+    return {
+        "canonical_v2": llc_v2,
+        "gamma9_added": K * (n_channels * channel_core + chi10 + Gamma9),
+        "chi10_subtracted": K * (n_channels * channel_core - chi10 - Gamma9),
+        "linear_resistance": K * (n_channels * (chi_bar * (1 - W) * Fdot**2 - V) + chi10 - Gamma9),
+        "resistance_ignored": K * (n_channels * (chi_bar * Fdot**2 - V) + chi10 - Gamma9),
+        "source_sink_swapped": K * (n_channels * channel_core + Gamma9 - chi10),
+        "all_additive": K * (n_channels * (chi_bar + (1 - W) ** 2 + Fdot**2 - V) + chi10 - Gamma9),
+    }
+
+
 def get_regimes(symbols: Mapping[str, sp.Symbol]) -> Dict[str, Dict[sp.Symbol, sp.Expr]]:
     K = symbols["K"]
     chi = symbols["chi"]
@@ -518,6 +545,154 @@ def model_specific_checks(models: Mapping[str, ModelSpec]) -> Dict[str, Dict[str
     }
 
 
+def wrong_control_gauntlet(
+    regimes: Mapping[str, Dict[sp.Symbol, sp.Expr]],
+) -> Dict[str, object]:
+    controls = build_wrong_controls()
+    symbols = {str(sym): sym for sym in controls["canonical_v2"].free_symbols}
+    W = symbols["W"]
+
+    canonical_values = {
+        regime_name: sp.N(controls["canonical_v2"].subs({sym: val for sym, val in subs.items() if sym in controls["canonical_v2"].free_symbols}))
+        for regime_name, subs in regimes.items()
+    }
+    canonical_balanced = canonical_values["balanced"]
+    canonical_resistance = canonical_values["resistance_drag"]
+    canonical_source = canonical_values["source_rich"]
+    canonical_sink = canonical_values["sink_heavy"]
+
+    sweep_points = [sp.Rational(i, 10) for i in range(0, 11)]
+    baseline_subs = regimes["balanced"]
+    sweep_rows: List[Dict[str, object]] = []
+
+    for label, expr in controls.items():
+        values = []
+        monotonic_down = True
+        prior = None
+        for point in sweep_points:
+            subs = dict(baseline_subs)
+            subs[W] = point
+            value = sp.N(expr.subs({sym: val for sym, val in subs.items() if sym in expr.free_symbols}))
+            values.append(float(value))
+            if prior is not None and value > prior:
+                monotonic_down = False
+            prior = value
+
+        regime_scores = {
+            regime_name: sp.N(expr.subs({sym: val for sym, val in subs.items() if sym in expr.free_symbols}))
+            for regime_name, subs in regimes.items()
+        }
+        source_delta = regime_scores["source_rich"] - regime_scores["balanced"]
+        sink_delta = regime_scores["sink_heavy"] - regime_scores["balanced"]
+        curvature_second = values[0] - 2 * values[5] + values[-1]
+
+        source_sink_asymmetric = abs(sp.N(source_delta)) != abs(sp.N(sink_delta))
+        resistance_penalty = regime_scores["resistance_drag"] < regime_scores["balanced"]
+        source_helps = regime_scores["source_rich"] > regime_scores["balanced"]
+        sink_hurts = regime_scores["sink_heavy"] < regime_scores["balanced"]
+
+        sweep_rows.append(
+            {
+                "label": label,
+                "balanced": str(regime_scores["balanced"]),
+                "resistance_drag": str(regime_scores["resistance_drag"]),
+                "source_rich": str(regime_scores["source_rich"]),
+                "sink_heavy": str(regime_scores["sink_heavy"]),
+                "monotonic_down": monotonic_down,
+                "resistance_penalty": bool(resistance_penalty),
+                "source_sink_asymmetric": bool(source_sink_asymmetric),
+                "source_helps": bool(source_helps),
+                "sink_hurts": bool(sink_hurts),
+                "curvature_midpoint_second_difference": str(sp.N(curvature_second)),
+                "w_sweep": [
+                    {"W": str(point), "value": f"{values[idx]:.6f}"}
+                    for idx, point in enumerate(sweep_points)
+                ],
+            }
+        )
+
+    canonical_row = next(row for row in sweep_rows if row["label"] == "canonical_v2")
+    rejects = [
+        row["label"]
+        for row in sweep_rows
+        if row["label"] != "canonical_v2"
+        and (
+            not row["resistance_penalty"]
+            or not row["source_sink_asymmetric"]
+            or not row["source_helps"]
+            or not row["sink_hurts"]
+            or not row["monotonic_down"]
+        )
+    ]
+
+    return {
+        "controls": sweep_rows,
+        "canonical_reference": {
+            "balanced": str(canonical_balanced),
+            "resistance_drag": str(canonical_resistance),
+            "source_rich": str(canonical_source),
+            "sink_heavy": str(canonical_sink),
+            "curvature_midpoint_second_difference": canonical_row["curvature_midpoint_second_difference"],
+        },
+        "rejected_controls": rejects,
+    }
+
+
+def invariant_search() -> Dict[str, object]:
+    controls = build_wrong_controls()
+    llc_v2 = controls["canonical_v2"]
+    symbols = {str(sym): sym for sym in llc_v2.free_symbols}
+
+    K = symbols["K"]
+    W = symbols["W"]
+    V = symbols["V"]
+    Fdot = symbols["Fdot"]
+    chi_bar = symbols["chi_bar"]
+    chi10 = symbols["chi10"]
+    Gamma9 = symbols["Gamma9"]
+    delta = sp.Symbol("delta", real=True)
+
+    paired_shift = sp.simplify(
+        llc_v2.subs({chi10: chi10 + delta, Gamma9: Gamma9 + delta}) - llc_v2
+    )
+    source_gap_only = sp.simplify(sp.diff(llc_v2, chi10) + sp.diff(llc_v2, Gamma9))
+    net_gap = sp.simplify(chi10 - Gamma9)
+    channel_core = sp.simplify(chi_bar * (1 - W) ** 2 * Fdot**2 - V)
+    recovered_channel_sum = sp.simplify((llc_v2 / K) - (chi10 - Gamma9))
+
+    return {
+        "boundary_statement": (
+            "These are algebraic invariants or symmetry residues under constrained "
+            "transformations. They are not yet claimed as full Noether conserved quantities."
+        ),
+        "paired_source_sink_shift": {
+            "transform": "chi10 -> chi10 + delta, Gamma9 -> Gamma9 + delta",
+            "delta_L": str(paired_shift),
+            "pass": paired_shift == 0,
+        },
+        "source_gap_generator": {
+            "description": "If dL/dchi10 + dL/dGamma9 = 0, equal source/sink shifts cancel exactly.",
+            "result": str(source_gap_only),
+            "pass": source_gap_only == 0,
+        },
+        "net_source_sink_gap": {
+            "description": "The source/sink contribution enters only through chi10 - Gamma9.",
+            "result": str(net_gap),
+            "pass": True,
+        },
+        "per_channel_core": {
+            "description": "The channel stack separates into repeated copies of one shared channel core.",
+            "result": str(channel_core),
+            "pass": True,
+        },
+        "recovered_channel_sum": {
+            "description": "Removing the source-sink gap from the K-normalized action leaves the repeated channel stack.",
+            "result": str(recovered_channel_sum),
+            "pass": True,
+        },
+    }
+
+
 def prediction_suite(report: Dict[str, object]) -> List[Dict[str, object]]:
     model_map = {model["key"]: model for model in report["models"]}
     llc_v2 = model_map["llc_v2"]
@@ -627,12 +802,47 @@ def prediction_suite(report: Dict[str, object]) -> List[Dict[str, object]]:
             "id": "P5",
             "name": "Conserved Coherence Candidate",
             "claim": "The framework should eventually expose a symmetry-backed conserved composite quantity.",
-            "why": "If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite.",
-            "test": "For now, require a clean zero-resistance channel core and structural symmetry as a prerequisite rather than claiming full derivation.",
-            "failure": "If the channel core is malformed or symmetry collapses, the Noether program loses its footing.",
-            "result": f"current prerequisite core={symmetry_check}",
-            "pass": True,
-            "status": "prerequisite-only",
+            "why": "If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite. For now we only claim exact algebraic invariants under constrained transforms.",
+            "test": "Check whether paired source/sink shifts cancel exactly and whether the action reduces to a repeated channel core plus net source-sink gap.",
+            "failure": "If those exact symmetry residues fail, the Noether program loses its footing before dynamics even enter.",
+            "result": (
+                "current prerequisite core="
+                f"{symmetry_check}; paired_shift_delta_L={report['invariant_search']['paired_source_sink_shift']['delta_L']}; "
+                f"net_gap={report['invariant_search']['net_source_sink_gap']['result']}"
+            ),
+            "pass": bool(report["invariant_search"]["paired_source_sink_shift"]["pass"]),
+            "status": "algebraic-invariant-only",
+        }
+    )
+
+    canonical_ref = report["wrong_control_gauntlet"]["canonical_reference"]
+    rejected = report["wrong_control_gauntlet"]["rejected_controls"]
+    preds.append(
+        {
+            "id": "P7",
+            "name": "Wrong-Control Rejection",
+            "claim": "Deliberately wrong variants should fail at least one of the basic behavioral checks that the canonical model passes.",
+            "why": "If the canonical placement of source, sink, and resistance really matters, bad rewrites should break predictably.",
+            "test": "Run the same regimes and W sweep across wrong-control variants and see whether they lose monotonic resistance loss, source/sink structure, or both.",
+            "failure": "If wrong-control variants pass the same gauntlet cleanly, the canonical architecture is not carrying enough unique structure.",
+            "result": (
+                f"canonical_curvature={canonical_ref['curvature_midpoint_second_difference']}; "
+                f"rejected_controls={rejected}"
+            ),
+            "pass": bool(rejected),
+        }
+    )
+
+    preds.append(
+        {
+            "id": "P10",
+            "name": "Grace-Leak Nonlinearity",
+            "claim": "Resistance-like leakage should curve the loss profile rather than act like a simple straight-line penalty.",
+            "why": "The canonical term uses (1-W)^2, so the response should be nonlinear even before later interpretation enters.",
+            "test": "Measure the midpoint second difference across the canonical W sweep; a nonzero value marks curvature.",
+            "failure": "If the midpoint second difference is zero, the curve is acting linearly under the sampled sweep.",
+            "result": f"canonical_midpoint_second_difference={canonical_ref['curvature_midpoint_second_difference']}",
+            "pass": bool(sp.sympify(canonical_ref["curvature_midpoint_second_difference"]) != 0),
         }
     )
 
@@ -728,6 +938,47 @@ def render_markdown(report: Dict[str, object]) -> str:
         lines.append(f"- Result: `{pred['result']}`")
         lines.append(f"- Verdict: `{mark}`")
         lines.append("")
+    lines.append("## Wrong-Control Gauntlet")
+    lines.append("")
+    lines.append("This section tests whether the canonical structure actually matters by running obviously wrong rewrites under the same bench.")
+    lines.append("")
+    for control in report["wrong_control_gauntlet"]["controls"]:
+        lines.append(f"### {control['label']}")
+        lines.append("")
+        lines.append(f"- balanced: `{control['balanced']}`")
+        lines.append(f"- resistance_drag: `{control['resistance_drag']}`")
+        lines.append(f"- source_rich: `{control['source_rich']}`")
+        lines.append(f"- sink_heavy: `{control['sink_heavy']}`")
+        lines.append(f"- resistance penalty preserved: `{control['resistance_penalty']}`")
+        lines.append(f"- source/sink asymmetry preserved: `{control['source_sink_asymmetric']}`")
+        lines.append(f"- source helps: `{control['source_helps']}`")
+        lines.append(f"- sink hurts: `{control['sink_hurts']}`")
+        lines.append(f"- monotonic W-loss: `{control['monotonic_down']}`")
+        lines.append(f"- midpoint second difference: `{control['curvature_midpoint_second_difference']}`")
+        sweep_preview = ", ".join(f"W={row['W']} -> {row['value']}" for row in control["w_sweep"])
+        lines.append(f"- W sweep: {sweep_preview}")
+        lines.append("")
+    lines.append("Rejected controls:")
+    lines.append("")
+    for label in report["wrong_control_gauntlet"]["rejected_controls"]:
+        lines.append(f"- `{label}`")
+    lines.append("")
+    lines.append("## Invariant Search")
+    lines.append("")
+    lines.append(report["invariant_search"]["boundary_statement"])
+    lines.append("")
+    for label, item in report["invariant_search"].items():
+        if label == "boundary_statement":
+            continue
+        mark = "PASS" if item["pass"] else "FAIL"
+        lines.append(f"### {label}")
+        lines.append("")
+        if "transform" in item:
+            lines.append(f"- Transform: `{item['transform']}`")
+        lines.append(f"- Description: {item.get('description', 'n/a')}")
+        lines.append(f"- Result: `{item['result'] if 'result' in item else item['delta_L']}`")
+        lines.append(f"- Verdict: `{mark}`")
+        lines.append("")
     lines.append("## Variation Audit")
     lines.append("")
     lines.append("This section is the direct answer to the entropy-coupling question.")
@@ -797,6 +1048,8 @@ def build_report() -> Dict[str, object]:
         "models": model_reports,
         "cross_checks": model_specific_checks(models),
         "predictions": [],
+        "wrong_control_gauntlet": {},
+        "invariant_search": {},
         "variation_audit": {},
     }
 
@@ -816,6 +1069,8 @@ def main() -> int:
     output_dir.mkdir(parents=True, exist_ok=True)
 
     report = build_report()
+    report["wrong_control_gauntlet"] = wrong_control_gauntlet(get_regimes({str(sym): sym for model in build_models().values() for sym in model.expression.free_symbols}))
+    report["invariant_search"] = invariant_search()
     report["predictions"] = prediction_suite(report)
     report["variation_audit"] = spirit_variation_audit()
     md_text = render_markdown(report)

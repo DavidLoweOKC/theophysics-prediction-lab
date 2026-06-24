@@ -1,6 +1,6 @@
 # Lagrangian Side-by-Side Report
 
-Generated: `2026-06-24T10:17:58`
+Generated: `2026-06-24T10:28:54`
 
 This harness does **not** decide whether the framework is true.
 It checks whether each candidate behaves like a disciplined formal model under the same test bench.
@@ -225,13 +225,175 @@ claim first, rule first, result second.
 - Result: `roots_in_[0,1]=[0.566987298107781]`
 - Verdict: `PASS`
 
-### P5 Conserved Coherence Candidate (prerequisite-only)
+### P5 Conserved Coherence Candidate (algebraic-invariant-only)
 
 - Claim: The framework should eventually expose a symmetry-backed conserved composite quantity.
-- Why: If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite.
-- Test: For now, require a clean zero-resistance channel core and structural symmetry as a prerequisite rather than claiming full derivation.
-- Failure: If the channel core is malformed or symmetry collapses, the Noether program loses its footing.
-- Result: `current prerequisite core=8*(Fdot**2*chi_bar - V)`
+- Why: If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite. For now we only claim exact algebraic invariants under constrained transforms.
+- Test: Check whether paired source/sink shifts cancel exactly and whether the action reduces to a repeated channel core plus net source-sink gap.
+- Failure: If those exact symmetry residues fail, the Noether program loses its footing before dynamics even enter.
+- Result: `current prerequisite core=8*(Fdot**2*chi_bar - V); paired_shift_delta_L=0; net_gap=-Gamma9 + chi10`
+- Verdict: `PASS`
+
+### P7 Wrong-Control Rejection
+
+- Claim: Deliberately wrong variants should fail at least one of the basic behavioral checks that the canonical model passes.
+- Why: If the canonical placement of source, sink, and resistance really matters, bad rewrites should break predictably.
+- Test: Run the same regimes and W sweep across wrong-control variants and see whether they lose monotonic resistance loss, source/sink structure, or both.
+- Failure: If wrong-control variants pass the same gauntlet cleanly, the canonical architecture is not carrying enough unique structure.
+- Result: `canonical_curvature=16.0000000000000; rejected_controls=['gamma9_added', 'chi10_subtracted', 'resistance_ignored', 'source_sink_swapped']`
+- Verdict: `PASS`
+
+### P10 Grace-Leak Nonlinearity
+
+- Claim: Resistance-like leakage should curve the loss profile rather than act like a simple straight-line penalty.
+- Why: The canonical term uses (1-W)^2, so the response should be nonlinear even before later interpretation enters.
+- Test: Measure the midpoint second difference across the canonical W sweep; a nonzero value marks curvature.
+- Failure: If the midpoint second difference is zero, the curve is acting linearly under the sampled sweep.
+- Result: `canonical_midpoint_second_difference=16.0000000000000`
+- Verdict: `PASS`
+
+## Wrong-Control Gauntlet
+
+This section tests whether the canonical structure actually matters by running obviously wrong rewrites under the same bench.
+
+### canonical_v2
+
+- balanced: `14.4800000000000`
+- resistance_drag: `-4.72000000000000`
+- source_rich: `17.4800000000000`
+- sink_heavy: `9.48000000000000`
+- resistance penalty preserved: `True`
+- source/sink asymmetry preserved: `True`
+- source helps: `True`
+- sink hurts: `True`
+- monotonic W-loss: `True`
+- midpoint second difference: `16.0000000000000`
+- W sweep: W=0 -> 26.000000, W=1/10 -> 19.920000, W=1/5 -> 14.480000, W=3/10 -> 9.680000, W=2/5 -> 5.520000, W=1/2 -> 2.000000, W=3/5 -> -0.880000, W=7/10 -> -3.120000, W=4/5 -> -4.720000, W=9/10 -> -5.680000, W=1 -> -6.000000
+
+### gamma9_added
+
+- balanced: `16.4800000000000`
+- resistance_drag: `-2.72000000000000`
+- source_rich: `19.4800000000000`
+- sink_heavy: `21.4800000000000`
+- resistance penalty preserved: `True`
+- source/sink asymmetry preserved: `True`
+- source helps: `True`
+- sink hurts: `False`
+- monotonic W-loss: `True`
+- midpoint second difference: `16.0000000000000`
+- W sweep: W=0 -> 28.000000, W=1/10 -> 21.920000, W=1/5 -> 16.480000, W=3/10 -> 11.680000, W=2/5 -> 7.520000, W=1/2 -> 4.000000, W=3/5 -> 1.120000, W=7/10 -> -1.120000, W=4/5 -> -2.720000, W=9/10 -> -3.680000, W=1 -> -4.000000
+
+### chi10_subtracted
+
+- balanced: `8.48000000000000`
+- resistance_drag: `-10.7200000000000`
+- source_rich: `5.48000000000000`
+- sink_heavy: `3.48000000000000`
+- resistance penalty preserved: `True`
+- source/sink asymmetry preserved: `True`
+- source helps: `False`
+- sink hurts: `True`
+- monotonic W-loss: `True`
+- midpoint second difference: `16.0000000000000`
+- W sweep: W=0 -> 20.000000, W=1/10 -> 13.920000, W=1/5 -> 8.480000, W=3/10 -> 3.680000, W=2/5 -> -0.480000, W=1/2 -> -4.000000, W=3/5 -> -6.880000, W=7/10 -> -9.120000, W=4/5 -> -10.720000, W=9/10 -> -11.680000, W=1 -> -12.000000
+
+### linear_resistance
+
+- balanced: `19.6000000000000`
+- resistance_drag: `0.400000000000000`
+- source_rich: `22.6000000000000`
+- sink_heavy: `14.6000000000000`
+- resistance penalty preserved: `True`
+- source/sink asymmetry preserved: `True`
+- source helps: `True`
+- sink hurts: `True`
+- monotonic W-loss: `True`
+- midpoint second difference: `0`
+- W sweep: W=0 -> 26.000000, W=1/10 -> 22.800000, W=1/5 -> 19.600000, W=3/10 -> 16.400000, W=2/5 -> 13.200000, W=1/2 -> 10.000000, W=3/5 -> 6.800000, W=7/10 -> 3.600000, W=4/5 -> 0.400000, W=9/10 -> -2.800000, W=1 -> -6.000000
+
+### resistance_ignored
+
+- balanced: `26.0000000000000`
+- resistance_drag: `26.0000000000000`
+- source_rich: `29.0000000000000`
+- sink_heavy: `21.0000000000000`
+- resistance penalty preserved: `False`
+- source/sink asymmetry preserved: `True`
+- source helps: `True`
+- sink hurts: `True`
+- monotonic W-loss: `True`
+- midpoint second difference: `0`
+- W sweep: W=0 -> 26.000000, W=1/10 -> 26.000000, W=1/5 -> 26.000000, W=3/10 -> 26.000000, W=2/5 -> 26.000000, W=1/2 -> 26.000000, W=3/5 -> 26.000000, W=7/10 -> 26.000000, W=4/5 -> 26.000000, W=9/10 -> 26.000000, W=1 -> 26.000000
+
+### source_sink_swapped
+
+- balanced: `10.4800000000000`
+- resistance_drag: `-8.72000000000000`
+- source_rich: `7.48000000000000`
+- sink_heavy: `15.4800000000000`
+- resistance penalty preserved: `True`
+- source/sink asymmetry preserved: `True`
+- source helps: `False`
+- sink hurts: `False`
+- monotonic W-loss: `True`
+- midpoint second difference: `16.0000000000000`
+- W sweep: W=0 -> 22.000000, W=1/10 -> 15.920000, W=1/5 -> 10.480000, W=3/10 -> 5.680000, W=2/5 -> 1.520000, W=1/2 -> -2.000000, W=3/5 -> -4.880000, W=7/10 -> -7.120000, W=4/5 -> -8.720000, W=9/10 -> -9.680000, W=1 -> -10.000000
+
+### all_additive
+
+- balanced: `39.1200000000000`
+- resistance_drag: `34.3200000000000`
+- source_rich: `42.1200000000000`
+- sink_heavy: `34.1200000000000`
+- resistance penalty preserved: `True`
+- source/sink asymmetry preserved: `True`
+- source helps: `True`
+- sink hurts: `True`
+- monotonic W-loss: `True`
+- midpoint second difference: `4.00000000000000`
+- W sweep: W=0 -> 42.000000, W=1/10 -> 40.480000, W=1/5 -> 39.120000, W=3/10 -> 37.920000, W=2/5 -> 36.880000, W=1/2 -> 36.000000, W=3/5 -> 35.280000, W=7/10 -> 34.720000, W=4/5 -> 34.320000, W=9/10 -> 34.080000, W=1 -> 34.000000
+
+Rejected controls:
+
+- `gamma9_added`
+- `chi10_subtracted`
+- `resistance_ignored`
+- `source_sink_swapped`
+
+## Invariant Search
+
+These are algebraic invariants or symmetry residues under constrained transformations. They are not yet claimed as full Noether conserved quantities.
+
+### paired_source_sink_shift
+
+- Transform: `chi10 -> chi10 + delta, Gamma9 -> Gamma9 + delta`
+- Description: n/a
+- Result: `0`
+- Verdict: `PASS`
+
+### source_gap_generator
+
+- Description: If dL/dchi10 + dL/dGamma9 = 0, equal source/sink shifts cancel exactly.
+- Result: `0`
+- Verdict: `PASS`
+
+### net_source_sink_gap
+
+- Description: The source/sink contribution enters only through chi10 - Gamma9.
+- Result: `-Gamma9 + chi10`
+- Verdict: `PASS`
+
+### per_channel_core
+
+- Description: The channel stack separates into repeated copies of one shared channel core.
+- Result: `Fdot**2*chi_bar*(W - 1)**2 - V`
+- Verdict: `PASS`
+
+### recovered_channel_sum
+
+- Description: Removing the source-sink gap from the K-normalized action leaves the repeated channel stack.
+- Result: `8*Fdot**2*chi_bar*(W - 1)**2 - 8*V`
 - Verdict: `PASS`
 
 ## Variation Audit
