@@ -23,6 +23,10 @@ The point is to make the process harder to contest:
   - machine-readable report output
 - `reports/prediction_set_v1.md`
   - preregistered prediction statements
+- `reports/prediction_registry_v1.md`
+  - short human-readable registry of the current prediction results
+- `reports/lean4_verification_layer.md`
+  - site-facing explanation of why Lean 4 and Python play different roles
 - `reports/prediction_bundle_20260624_101636.manifest.json`
   - frozen manifest with SHA256 values
 - `reports/prediction_bundle_20260624_101636.manifest.sha256`
