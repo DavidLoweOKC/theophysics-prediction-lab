@@ -1,0 +1,374 @@
+{
+  "generated_at": "2026-06-24T10:17:58",
+  "regimes": {
+    "balanced": {
+      "K": "1",
+      "chi": "1",
+      "chi_bar": "1",
+      "xdot": "2",
+      "Fsum_dot": "3",
+      "S_entropy": "1",
+      "S_v1": "4",
+      "W": "1/5",
+      "Fdot": "2",
+      "V": "1",
+      "chi10": "3",
+      "Gamma9": "1"
+    },
+    "resistance_drag": {
+      "K": "1",
+      "chi": "1",
+      "chi_bar": "1",
+      "xdot": "2",
+      "Fsum_dot": "3",
+      "S_entropy": "1",
+      "S_v1": "4",
+      "W": "4/5",
+      "Fdot": "2",
+      "V": "1",
+      "chi10": "3",
+      "Gamma9": "1"
+    },
+    "source_rich": {
+      "K": "1",
+      "chi": "1",
+      "chi_bar": "1",
+      "xdot": "2",
+      "Fsum_dot": "3",
+      "S_entropy": "1",
+      "S_v1": "4",
+      "W": "1/5",
+      "Fdot": "2",
+      "V": "1",
+      "chi10": "6",
+      "Gamma9": "1"
+    },
+    "sink_heavy": {
+      "K": "1",
+      "chi": "1",
+      "chi_bar": "1",
+      "xdot": "2",
+      "Fsum_dot": "3",
+      "S_entropy": "1",
+      "S_v1": "4",
+      "W": "1/5",
+      "Fdot": "2",
+      "V": "1",
+      "chi10": "3",
+      "Gamma9": "6"
+    },
+    "entropy_heavy": {
+      "K": "1",
+      "chi": "1",
+      "chi_bar": "1",
+      "xdot": "2",
+      "Fsum_dot": "3",
+      "S_entropy": "6",
+      "S_v1": "12",
+      "W": "1/5",
+      "Fdot": "2",
+      "V": "1",
+      "chi10": "3",
+      "Gamma9": "1"
+    }
+  },
+  "models": [
+    {
+      "key": "llc_v1",
+      "title": "LLC v1 (historical compression form)",
+      "summary": "Single compression form: substrate-scaled coherence minus entropy penalty.",
+      "expression": "Fsum_dot**2*K*chi - K*S_v1*chi",
+      "reduction_note": "Historical baseline only; useful for correspondence checks against v2-style limits.",
+      "plain_metrics": {
+        "what_helps": "Higher total motion-through-order (Fsum_dot^2) helps the score.",
+        "what_hurts": "Higher entropy penalty hurts the score.",
+        "grace_leak_handle": "No explicit free-will resistance term in this historical form."
+      },
+      "dimension_checks": [
+        {
+          "label": "v1 bracket compatibility",
+          "expected": "action_density",
+          "observed": "action_density | action_density",
+          "pass": true
+        }
+      ],
+      "responses": {
+        "S_entropy": "n/a",
+        "S_v1": "-K*chi",
+        "W": "n/a",
+        "chi10": "n/a",
+        "Gamma9": "n/a"
+      },
+      "euler_lagrange": {
+        "status": "ok",
+        "equation": "2*K*(chi(t)*Derivative(Fsum(t), (t, 2)) + Derivative(Fsum(t), t)*Derivative(chi(t), t))",
+        "solved_acceleration": "-Derivative(Fsum(t), t)*Derivative(chi(t), t)/chi(t)"
+      },
+      "regime_values": {
+        "balanced": "5.00000000000000",
+        "resistance_drag": "5.00000000000000",
+        "source_rich": "5.00000000000000",
+        "sink_heavy": "5.00000000000000",
+        "entropy_heavy": "-3.00000000000000"
+      },
+      "regime_deltas": {
+        "resistance_drag": "0",
+        "source_rich": "0",
+        "sink_heavy": "0",
+        "entropy_heavy": "-8.00000000000000"
+      }
+    },
+    {
+      "key": "spirit",
+      "title": "Spirit Lagrangian",
+      "summary": "Coherence-weighted activity minus entropy drag.",
+      "expression": "-S_entropy*chi + chi*xdot**2",
+      "reduction_note": "This is the simplest live candidate for direct symbolic checks.",
+      "plain_metrics": {
+        "what_helps": "Activity helps if coherence weight is present.",
+        "what_hurts": "Entropy directly drags the value down.",
+        "grace_leak_handle": "No explicit resistance term; leak is seen mainly through entropy drag."
+      },
+      "dimension_checks": [
+        {
+          "label": "spirit add/subtract compatibility",
+          "expected": "action_density",
+          "observed": "action_density | action_density",
+          "pass": true
+        }
+      ],
+      "responses": {
+        "S_entropy": "-chi",
+        "S_v1": "n/a",
+        "W": "n/a",
+        "chi10": "n/a",
+        "Gamma9": "n/a"
+      },
+      "euler_lagrange": {
+        "status": "ok",
+        "equation": "2*chi(t)*Derivative(x(t), (t, 2)) + 2*Derivative(chi(t), t)*Derivative(x(t), t)",
+        "solved_acceleration": "-Derivative(chi(t), t)*Derivative(x(t), t)/chi(t)"
+      },
+      "regime_values": {
+        "balanced": "3.00000000000000",
+        "resistance_drag": "3.00000000000000",
+        "source_rich": "3.00000000000000",
+        "sink_heavy": "3.00000000000000",
+        "entropy_heavy": "-2.00000000000000"
+      },
+      "regime_deltas": {
+        "resistance_drag": "0",
+        "source_rich": "0",
+        "sink_heavy": "0",
+        "entropy_heavy": "-5.00000000000000"
+      }
+    },
+    {
+      "key": "anti",
+      "title": "Anti-Lagrangian",
+      "summary": "Sign-inverted contrast model: anti-coherence or collapse-seeking behavior.",
+      "expression": "S_entropy*chi - chi*xdot**2",
+      "reduction_note": "Should be exactly the negative of the Spirit Lagrangian.",
+      "plain_metrics": {
+        "what_helps": "Entropy helps this model instead of hurting it.",
+        "what_hurts": "Ordered activity hurts this model instead of helping it.",
+        "grace_leak_handle": "Useful as a contrast model for systems that appear to reward collapse."
+      },
+      "dimension_checks": [
+        {
+          "label": "anti add/subtract compatibility",
+          "expected": "action_density",
+          "observed": "action_density | action_density",
+          "pass": true
+        }
+      ],
+      "responses": {
+        "S_entropy": "chi",
+        "S_v1": "n/a",
+        "W": "n/a",
+        "chi10": "n/a",
+        "Gamma9": "n/a"
+      },
+      "euler_lagrange": {
+        "status": "ok",
+        "equation": "-2*chi(t)*Derivative(x(t), (t, 2)) - 2*Derivative(chi(t), t)*Derivative(x(t), t)",
+        "solved_acceleration": "-Derivative(chi(t), t)*Derivative(x(t), t)/chi(t)"
+      },
+      "regime_values": {
+        "balanced": "-3.00000000000000",
+        "resistance_drag": "-3.00000000000000",
+        "source_rich": "-3.00000000000000",
+        "sink_heavy": "-3.00000000000000",
+        "entropy_heavy": "2.00000000000000"
+      },
+      "regime_deltas": {
+        "resistance_drag": "0",
+        "source_rich": "0",
+        "sink_heavy": "0",
+        "entropy_heavy": "5.00000000000000"
+      }
+    },
+    {
+      "key": "llc_v2",
+      "title": "LLC v2 (canonical wrapper form)",
+      "summary": "Substrate wrapper around eight internally dual channels, plus upward source and downward sink.",
+      "expression": "8*Fdot**2*K*W**2*chi_bar - 16*Fdot**2*K*W*chi_bar + 8*Fdot**2*K*chi_bar - Gamma9*K - 8*K*V + K*chi10",
+      "reduction_note": "Best current candidate for testing resistance, source, and sink behavior side by side.",
+      "plain_metrics": {
+        "what_helps": "Higher coherent channel activity and stronger chi10 source raise the value.",
+        "what_hurts": "Resistance W, large native potential cost, and Gamma9 sink lower the value.",
+        "grace_leak_handle": "Explicit: as W rises, the useful kinetic term shrinks by (1-W)^2."
+      },
+      "dimension_checks": [
+        {
+          "label": "v2 channel term compatibility",
+          "expected": "action_density",
+          "observed": "action_density + action_density + action_density | action_density",
+          "pass": true
+        },
+        {
+          "label": "v2 source/sink compatibility",
+          "expected": "action_density",
+          "observed": "action_density + action_density + action_density + action_density | action_density | action_density",
+          "pass": true
+        }
+      ],
+      "responses": {
+        "S_entropy": "n/a",
+        "S_v1": "n/a",
+        "W": "16*Fdot**2*K*chi_bar*(W - 1)",
+        "chi10": "K",
+        "Gamma9": "-K"
+      },
+      "euler_lagrange": {
+        "status": "not-run",
+        "reason": "No single time-dependent generalized coordinate declared for this model."
+      },
+      "regime_values": {
+        "balanced": "14.4800000000000",
+        "resistance_drag": "-4.72000000000000",
+        "source_rich": "17.4800000000000",
+        "sink_heavy": "9.48000000000000",
+        "entropy_heavy": "14.4800000000000"
+      },
+      "regime_deltas": {
+        "resistance_drag": "-19.2000000000000",
+        "source_rich": "3.00000000000000",
+        "sink_heavy": "-5.00000000000000",
+        "entropy_heavy": "0"
+      }
+    }
+  ],
+  "cross_checks": {
+    "anti_vs_spirit": {
+      "description": "Anti-Lagrangian should equal the negative of Spirit.",
+      "result": "0",
+      "pass": true
+    },
+    "llc_v2_zero_resistance_limit": {
+      "description": "Canonical v2 with W=0 and no source/sink should reduce to a pure channel core.",
+      "result": "8*(Fdot**2*chi_bar - V)",
+      "pass": true
+    },
+    "llc_v1_core_reference": {
+      "description": "Historical v1 core for side-by-side correspondence reference.",
+      "result": "chi*(Fsum_dot**2 - S_v1)",
+      "pass": true
+    },
+    "resistance_penalty_sign": {
+      "description": "In v2, increasing W should hurt the active kinetic contribution.",
+      "result": "16*Fdot**2*K*chi_bar*(W - 1)",
+      "pass": true
+    },
+    "source_sink_direction": {
+      "description": "In v2, chi10 should help and Gamma9 should hurt.",
+      "result": "{\"dL/dchi10\": \"K\", \"dL/dGamma9\": \"-K\"}",
+      "pass": true
+    },
+    "historical_vs_canonical_note": {
+      "description": "v1 and v2 are not algebraically identical, but should be judged under the same regimes.",
+      "result": "v1 uses Fsum_dot=Fsum_dot; v2 uses per-channel activity=Fdot, resistance=W, and source/sink terms.",
+      "pass": true
+    }
+  },
+  "predictions": [
+    {
+      "id": "P1",
+      "name": "Resistance Penalty",
+      "claim": "Increasing resistance W should reduce canonical LLC v2 under the same regime.",
+      "why": "The v2 kinetic contribution is suppressed by (1-W)^2, so usable coherence should fall as W rises.",
+      "test": "Compare balanced vs resistance_drag using the same canonical v2 parameters.",
+      "failure": "If resistance_drag is greater than or equal to balanced, the grace-leak story is weak.",
+      "result": "balanced=14.4800000000000, resistance_drag=-4.72000000000000",
+      "pass": true
+    },
+    {
+      "id": "P2",
+      "name": "Source-Sink Asymmetry",
+      "claim": "Adding chi10 is not equivalent to merely reducing Gamma9.",
+      "why": "The framework treats source and sink as different structural roles, not one reversible slider.",
+      "test": "Compare delta(source_rich - balanced) against the magnitude of delta(sink_heavy - balanced).",
+      "failure": "If the magnitudes match exactly across the shared regime, the asymmetry claim is not supported here.",
+      "result": "source_delta=3.00000000000000, sink_delta=-5.00000000000000",
+      "pass": true
+    },
+    {
+      "id": "P3",
+      "name": "Spirit-Anti Discriminator",
+      "claim": "Spirit and Anti should separate the same regimes in opposite directions.",
+      "why": "Anti is the exact sign inversion of Spirit, so coherent and collapse-seeking behavior should split cleanly.",
+      "test": "Compare balanced and entropy_heavy outputs for Spirit vs Anti under identical inputs.",
+      "failure": "If the sign split disappears, the contrast-pair story weakens.",
+      "result": "spirit_balanced=3.00000000000000, anti_balanced=-3.00000000000000, spirit_entropy=-2.00000000000000, anti_entropy=2.00000000000000",
+      "pass": true
+    },
+    {
+      "id": "P4",
+      "name": "Collapse Threshold",
+      "claim": "There should exist a resistance boundary where canonical v2 flips from positive to negative.",
+      "why": "If resistance is truly load-bearing, enough of it should push the system across a qualitative boundary.",
+      "test": "Solve LLC v2 = 0 for W under the shared balanced regime.",
+      "failure": "If no root exists in the physical interval W in [0,1], the threshold claim weakens for this setup.",
+      "result": "roots_in_[0,1]=[0.566987298107781]",
+      "pass": true
+    },
+    {
+      "id": "P5",
+      "name": "Conserved Coherence Candidate",
+      "claim": "The framework should eventually expose a symmetry-backed conserved composite quantity.",
+      "why": "If the action structure is real, Noether-style reasoning should identify an invariant or quasi-invariant composite.",
+      "test": "For now, require a clean zero-resistance channel core and structural symmetry as a prerequisite rather than claiming full derivation.",
+      "failure": "If the channel core is malformed or symmetry collapses, the Noether program loses its footing.",
+      "result": "current prerequisite core=8*(Fdot**2*chi_bar - V)",
+      "pass": true,
+      "status": "prerequisite-only"
+    }
+  ],
+  "variation_audit": {
+    "bare_spirit_varied_by_x": {
+      "lagrangian": "-S(t)*chi(t) + chi(t)*Derivative(x(t), t)**2",
+      "equation": "2*chi(t)*Derivative(x(t), (t, 2)) + 2*Derivative(chi(t), t)*Derivative(x(t), t)",
+      "solved_xddot": "-Derivative(chi(t), t)*Derivative(x(t), t)/chi(t)",
+      "entropy_enters_directly": false
+    },
+    "entropy_coupled_spirit_varied_by_x": {
+      "lagrangian": "-S(t)*chi(t)*x(t) + chi(t)*Derivative(x(t), t)**2",
+      "equation": "S(t)*chi(t) + 2*chi(t)*Derivative(x(t), (t, 2)) + 2*Derivative(chi(t), t)*Derivative(x(t), t)",
+      "solved_xddot": "-S(t)/2 - Derivative(chi(t), t)*Derivative(x(t), t)/chi(t)",
+      "entropy_enters_directly": true
+    },
+    "chi_as_dynamical_field": {
+      "lagrangian": "-S(t)*chi(t) + Derivative(chi(t), t)**2/2",
+      "equation": "S(t) + Derivative(chi(t), (t, 2))",
+      "solved_chiddot": "-S(t)",
+      "entropy_enters_directly": true
+    },
+    "rayleigh_extension_on_bare_spirit": {
+      "lagrangian": "-S(t)*chi(t) + chi(t)*Derivative(x(t), t)**2",
+      "rayleigh_term": "gamma*Derivative(x(t), t)**2/2",
+      "equation": "gamma*Derivative(x(t), t) + 2*chi(t)*Derivative(x(t), (t, 2)) + 2*Derivative(chi(t), t)*Derivative(x(t), t)",
+      "solved_xddot": "(-gamma - 2*Derivative(chi(t), t))*Derivative(x(t), t)/(2*chi(t))",
+      "entropy_enters_directly": false
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-06-24T15:16:36+00:00",
+  "label": "Lagrangian Prediction Bundle v1",
+  "description": "Prediction and comparison report frozen before later interpretation or empirical follow-up.",
+  "prediction_bundle": {
+    "path": "D:\\GitHub\\Python-WEB\\reports\\lagrangian_side_by_side.md",
+    "sha256": "a3d08bd8d6a9025a6235fed45aa71d74bb2d539f741b45ea4ccb7e2b66b5e1be",
+    "bytes": 11904
+  },
+  "artifacts": [
+    {
+      "path": "D:\\GitHub\\Python-WEB\\reports\\lagrangian_side_by_side.json",
+      "sha256": "4357e36bb9b553eb421e792019b135e707ebd768a237e5bb4c1478e425342dca",
+      "bytes": 13076
+    },
+    {
+      "path": "D:\\GitHub\\Python-WEB\\lagrangian_side_by_side.py",
+      "sha256": "c5a898261a78e620cd535c1afa74eed37c60a5a6a25dc3190129a3574f270b57",
+      "bytes": 31061
+    }
+  ],
+  "repository": {
+    "root": "D:\\GitHub\\Python-WEB",
+    "git_commit": null
+  },
+  "recommended_public_timestamp_layers": {
+    "opentimestamps": "Create a .ots proof for the manifest or bundle hash.",
+    "sigstore_rekor": "Log the manifest hash/signature to Rekor if you want append-only transparency.",
+    "github_release_or_pages": "Publish the manifest itself in a public repo or release so humans can retrieve it."
+  },
+  "local_environment": {
+    "ots_available": false,
+    "rekor_cli_available": false,
+    "gh_available": true
+  }
+}

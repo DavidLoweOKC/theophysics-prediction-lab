@@ -1,0 +1,17 @@
+Prediction bundle notarization created.
+
+Manifest JSON: D:\GitHub\Python-WEB\reports\prediction_bundle_20260624_101636.manifest.json
+Manifest SHA256: 5bdf3bee8445e5ab76550f5ae8d6f25baafe1fe32ecdf40ef7c0279e2c78c08c
+Prediction bundle SHA256: a3d08bd8d6a9025a6235fed45aa71d74bb2d539f741b45ea4ccb7e2b66b5e1be
+
+Recommended next public steps:
+1. Commit the bundle + manifest to a public Git repository.
+2. Timestamp the manifest or bundle with OpenTimestamps:
+   ots stamp "D:\GitHub\Python-WEB\reports\prediction_bundle_20260624_101636.manifest.json"
+3. Optionally sign/log the manifest with Sigstore Rekor.
+4. Publish the manifest hash in a second place (GitHub Release, Pages, or Zenodo).
+
+Why this matters:
+- The file content is fixed by SHA256.
+- The public timestamp proves the file existed before later results.
+- A second public mirror makes later deletion harder to hide.
