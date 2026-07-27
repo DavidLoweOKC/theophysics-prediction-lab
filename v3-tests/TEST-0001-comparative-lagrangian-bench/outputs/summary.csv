@@ -1,0 +1,30 @@
+system,group,test,passed,detail
+Simple Harmonic Oscillator,control,lagrangian_finite,True,value=-0.178887722697
+Simple Harmonic Oscillator,control,kinetic_finite,True,value=0.0100040124266
+Simple Harmonic Oscillator,control,potential_finite,True,value=0.188891735124
+Simple Harmonic Oscillator,control,mass_matrix_positive_definite,True,min_eigenvalue=1
+Simple Harmonic Oscillator,control,short_integration_stable,True,"steps=201, max_abs=0.630024748101"
+Coupled Oscillator,control,lagrangian_finite,True,value=-0.2979186376
+Coupled Oscillator,control,kinetic_finite,True,value=0.0117526081542
+Coupled Oscillator,control,potential_finite,True,value=0.309671245754
+Coupled Oscillator,control,mass_matrix_positive_definite,True,min_eigenvalue=1
+Coupled Oscillator,control,short_integration_stable,True,"steps=201, max_abs=0.576435494761"
+Historical L1 10-factor,historical,lagrangian_finite,True,value=-0.00252550785476
+Historical L1 10-factor,historical,kinetic_finite,True,value=0.000278106003299
+Historical L1 10-factor,historical,potential_finite,True,value=0.00280361385806
+Historical L1 10-factor,historical,mass_matrix_positive_definite,True,min_eigenvalue=0.00262059945261
+Historical L1 10-factor,historical,short_integration_stable,True,"steps=201, max_abs=13.7042742048"
+Historical L1 10-factor,historical,historical_shape_is_10,True,retained only as historical comparison
+Historical L1 10-factor,historical,historical_c_inside_product,True,chi_when_C_zero=9.32067555556e-17
+Historical L1 10-factor,historical,rejects_v3_9_shape,True,historical model must not masquerade as v3
+V3 Canonical 9-factor,v3,lagrangian_finite,True,value=-0.989739997975
+V3 Canonical 9-factor,v3,kinetic_finite,True,value=0.000312263858976
+V3 Canonical 9-factor,v3,potential_finite,True,value=0.990052261834
+V3 Canonical 9-factor,v3,mass_matrix_positive_definite,True,min_eigenvalue=0.00696341671629
+V3 Canonical 9-factor,v3,short_integration_stable,True,"steps=201, max_abs=2.73829625025"
+V3 Canonical 9-factor,v3,v3_shape_is_9,True,"factors=('G', 'M', 'E', 'S', 'T', 'K', 'Q', 'R', 'F')"
+V3 Canonical 9-factor,v3,chi_is_product,True,chi=0.0024470246582
+V3 Canonical 9-factor,v3,gradient_matches_finite_difference,True,max_abs_error=3.563e-13
+V3 Canonical 9-factor,v3,zero_veto_chi_not_blanket_gradient,True,"chi_zero=0.0, grad_zeroed_factor=0.00515163085938"
+V3 Canonical 9-factor,v3,dXdt_wires_eta,True,norm=0.180237937039
+V3 Canonical 9-factor,v3,rejects_old_10_shape,True,C-as-factor shape must fail fast

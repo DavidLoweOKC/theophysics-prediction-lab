@@ -1,0 +1,30 @@
+{
+  "test_id": "TEST-0001-comparative-lagrangian-bench",
+  "created": "2026-07-27",
+  "canon_version": "Fabel Gradient / Master Equation v3",
+  "migration_class": "focused comparative Lagrangian packet",
+  "source_context": {
+    "historical_bench": "\\\\192.168.2.50\\h_hp\\Desktop 2\\MASTER_EQUATION\\COMPARATIVE_LAGRANGIAN_BENCH_v1.py",
+    "family_template_note": "\\\\192.168.2.50\\h_hp\\Desktop 2\\CANON\\INTERPRETATIONS\\Family_Lagrangian_Workbench.md",
+    "migration_runbook": "D:\\GitHub\\ai-crew\\CANON_TEST_LEDGER\\V3_GITHUB_TEST_MIGRATION_RUNBOOK.md",
+    "prior_smoke_packet": "v3-tests/TEST-0000-v3-equation-smoke"
+  },
+  "canonical_equation": {
+    "state": "X = (G, M, E, S, T, K, Q, R, F) in [0,1]^9",
+    "chi": "chi(X) = C_W[prod_i X_i]",
+    "dynamics": "dX/dt = W grad chi(X) + eta(X,t)",
+    "c_w_assumption": "identity"
+  },
+  "comparison_shape": [
+    "standard controls",
+    "HISTORICAL_EQUATION_SLOT",
+    "V3_CANONICAL_EQUATION_SLOT"
+  ],
+  "limitations": [
+    "Focused bench, not a full historical v1 port.",
+    "Does not close the Lagrangian-to-product bridge.",
+    "Does not prove Law 5 decay reproduction.",
+    "Does not prove Law 9 Gamma_sin reproduction.",
+    "Does not make an empirical claim."
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "test_id": "TEST-0001-comparative-lagrangian-bench",
+  "timestamp": "2026-07-27T00:33:47.283632",
+  "seed": 2828,
+  "summary": {
+    "Coupled Oscillator": {
+      "passed": 5,
+      "failed": 0,
+      "total": 5,
+      "pass_rate": 1.0
+    },
+    "Historical L1 10-factor": {
+      "passed": 8,
+      "failed": 0,
+      "total": 8,
+      "pass_rate": 1.0
+    },
+    "Simple Harmonic Oscillator": {
+      "passed": 5,
+      "failed": 0,
+      "total": 5,
+      "pass_rate": 1.0
+    },
+    "V3 Canonical 9-factor": {
+      "passed": 11,
+      "failed": 0,
+      "total": 11,
+      "pass_rate": 1.0
+    }
+  },
+  "results": [
+    {
+      "system": "Simple Harmonic Oscillator",
+      "group": "control",
+      "test": "lagrangian_finite",
+      "passed": true,
+      "detail": "value=-0.178887722697"
+    },
+    {
+      "system": "Simple Harmonic Oscillator",
+      "group": "control",
+      "test": "kinetic_finite",
+      "passed": true,
+      "detail": "value=0.0100040124266"
+    },
+    {
+      "system": "Simple Harmonic Oscillator",
+      "group": "control",
+      "test": "potential_finite",
+      "passed": true,
+      "detail": "value=0.188891735124"
+    },
+    {
+      "system": "Simple Harmonic Oscillator",
+      "group": "control",
+      "test": "mass_matrix_positive_definite",
+      "passed": true,
+      "detail": "min_eigenvalue=1"
+    },
+    {
+      "system": "Simple Harmonic Oscillator",
+      "group": "control",
+      "test": "short_integration_stable",
+      "passed": true,
+      "detail": "steps=201, max_abs=0.630024748101"
+    },
+    {
+      "system": "Coupled Oscillator",
+      "group": "control",
+      "test": "lagrangian_finite",
+      "passed": true,
+      "detail": "value=-0.2979186376"
+    },
+    {
+      "system": "Coupled Oscillator",
+      "group": "control",
+      "test": "kinetic_finite",
+      "passed": true,
+      "detail": "value=0.0117526081542"
+    },
+    {
+      "system": "Coupled Oscillator",
+      "group": "control",
+      "test": "potential_finite",
+      "passed": true,
+      "detail": "value=0.309671245754"
+    },
+    {
+      "system": "Coupled Oscillator",
+      "group": "control",
+      "test": "mass_matrix_positive_definite",
+      "passed": true,
+      "detail": "min_eigenvalue=1"
+    },
+    {
+      "system": "Coupled Oscillator",
+      "group": "control",
+      "test": "short_integration_stable",
+      "passed": true,
+      "detail": "steps=201, max_abs=0.576435494761"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "lagrangian_finite",
+      "passed": true,
+      "detail": "value=-0.00252550785476"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "kinetic_finite",
+      "passed": true,
+      "detail": "value=0.000278106003299"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "potential_finite",
+      "passed": true,
+      "detail": "value=0.00280361385806"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "mass_matrix_positive_definite",
+      "passed": true,
+      "detail": "min_eigenvalue=0.00262059945261"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "short_integration_stable",
+      "passed": true,
+      "detail": "steps=201, max_abs=13.7042742048"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "historical_shape_is_10",
+      "passed": true,
+      "detail": "retained only as historical comparison"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "historical_c_inside_product",
+      "passed": true,
+      "detail": "chi_when_C_zero=9.32067555556e-17"
+    },
+    {
+      "system": "Historical L1 10-factor",
+      "group": "historical",
+      "test": "rejects_v3_9_shape",
+      "passed": true,
+      "detail": "historical model must not masquerade as v3"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "lagrangian_finite",
+      "passed": true,
+      "detail": "value=-0.989739997975"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "kinetic_finite",
+      "passed": true,
+      "detail": "value=0.000312263858976"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "potential_finite",
+      "passed": true,
+      "detail": "value=0.990052261834"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "mass_matrix_positive_definite",
+      "passed": true,
+      "detail": "min_eigenvalue=0.00696341671629"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "short_integration_stable",
+      "passed": true,
+      "detail": "steps=201, max_abs=2.73829625025"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "v3_shape_is_9",
+      "passed": true,
+      "detail": "factors=('G', 'M', 'E', 'S', 'T', 'K', 'Q', 'R', 'F')"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "chi_is_product",
+      "passed": true,
+      "detail": "chi=0.0024470246582"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "gradient_matches_finite_difference",
+      "passed": true,
+      "detail": "max_abs_error=3.563e-13"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "zero_veto_chi_not_blanket_gradient",
+      "passed": true,
+      "detail": "chi_zero=0.0, grad_zeroed_factor=0.00515163085938"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "dXdt_wires_eta",
+      "passed": true,
+      "detail": "norm=0.180237937039"
+    },
+    {
+      "system": "V3 Canonical 9-factor",
+      "group": "v3",
+      "test": "rejects_old_10_shape",
+      "passed": true,
+      "detail": "C-as-factor shape must fail fast"
+    }
+  ]
+}
