@@ -1,0 +1,26 @@
+{
+  "test_id": "TEST-0000-v3-equation-smoke",
+  "created": "2026-07-27",
+  "canon_version": "Fabel Gradient / Master Equation v3",
+  "source_context": {
+    "local_smoke_script": "C:\\Users\\David\\Documents\\Codex\\2026-07-26\\well-i-had-to-reinstall-you\\work\\v3_equation_smoke_test.py",
+    "migration_runbook": "D:\\GitHub\\ai-crew\\CANON_TEST_LEDGER\\V3_GITHUB_TEST_MIGRATION_RUNBOOK.md",
+    "test_ledger": "D:\\GitHub\\ai-crew\\CANON_TEST_LEDGER\\THEOPHYSICS_TEST_LEDGER.xlsx"
+  },
+  "canonical_equation": {
+    "state": "X = (G, M, E, S, T, K, Q, R, F) in [0,1]^9",
+    "chi": "chi(X) = C_W[prod_i X_i]",
+    "dynamics": "dX/dt = W grad chi(X) + eta(X,t)"
+  },
+  "classification": {
+    "test_type": "PYTHON",
+    "group": "V3_SMOKE",
+    "migration_class": "C3 equation-slot baseline gate"
+  },
+  "limitations": [
+    "This test does not prove physical realism.",
+    "This test does not prove global convergence.",
+    "This test does not make an empirical claim.",
+    "This test only verifies the executable v3 equation adapter."
+  ]
+}
